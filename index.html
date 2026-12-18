@@ -1289,7 +1289,13 @@ async function copyText(str, okMsg){
   }
 }
 
+let dlFn = null;
+try { (window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null)).then(d => { dlFn = d; }).catch(() => {}); } catch(e){}
 function downloadBlob(content, filename, mime){
+  if(dlFn){
+    dlFn.save({filename, data: content}).catch(() => showToast('파일 저장이 취소되었거나 실패했습니다.'));
+    return;
+  }
   const blob = new Blob([content], {type:mime});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
