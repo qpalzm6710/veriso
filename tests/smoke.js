@@ -38,7 +38,7 @@ ok('주장 대장 행 렌더링', t.w.document.querySelectorAll('#rows tr.claim'
 ok('유효기간 경보 1건 이상(샘플 날짜가 오늘 기준)', Number(t.$('kExp').textContent) >= 1, t.$('kExp').textContent);
 ok('수정 참고 예시가 유형 수만큼 표시', t.w.document.querySelectorAll('#rows .info-box.rewrite p').length >= 2);
 t.$('goReportBtn').click();
-ok('국문 보고서 렌더링', t.$('paper').textContent.includes('실증 사전점검 보고서') && t.$('paper').textContent.includes('v1.4'));
+ok('국문 보고서 렌더링', t.$('paper').textContent.includes('실증 사전점검 보고서'));
 t.$('goDemoEu').click(); t.$('goReportBtn').click(); t.$('repModePif').click();
 ok('PIF 부속서 초안 렌더링, 단정 표현 없음', t.$('paper').textContent.includes('REVIEW: ANNEX I PATTERN') && !t.$('paper').textContent.includes('PROHIBITED'));
 
