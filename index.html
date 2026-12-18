@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veriso — 환경성 표시·광고 실증 사전점검 (무료 공개판)</title>
+<meta name="description" content="Veriso는 광고·상세페이지의 환경 문구를 국내 13개 유형과 EU ECGT 기준에 대조하고, 필요한 실증자료를 정리하는 무료 사전점검 도구입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#060807;
+  --panel:#111614;
+  --panel2:#19201d;
+  --panel3:#212b27;
+  --line:#27332e;
+  --ink:#f2f5f3;
+  --muted:#9aa8a2;
+  --accent:#6ee7c5;
+  --accent-dim:rgba(110,231,197,.14);
+  --accent-ink:#04150f;
+  --ok:#6fcf9a;
+  --ok-bg:rgba(111,207,154,.14);
+  --warn:#f0b354;
+  --warn-bg:rgba(240,179,84,.14);
+  --bad:#ff8a80;
+  --bad-bg:rgba(255,138,128,.14);
+  --eu:#7cc4ff;
+  --eu-bg:rgba(124,196,255,.14);
+  --font:"Poppins","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.enter{animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.hero{animation:fade .55s ease both}
+.tabs button,.btn,.cta,.filters button,.seg button,tr.claim td,.hero .go,.chip-btn{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.hero .go:hover,.cta:hover,.btn.primary:hover{transform:translateY(-1px)}
+.kpi i u{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,8,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 20px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.word{border:0;background:transparent;padding:0;font-weight:700;font-size:15px;letter-spacing:.32em;cursor:pointer;color:var(--ink)}
+.ver-badge{font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(110,231,197,.3);border-radius:999px;padding:1px 8px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:7px 13px;font-weight:500;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.save-indicator{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.save-dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.cta{border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:7px 15px;font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap}
+
+/* Agency Multi-Project Bar */
+.proj-bar{background:#0c110f;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
+.proj-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.proj-select{background:#070a09;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;min-width:210px}
+.legal-pill{font-size:11px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+/* Hero */
+.home{padding:16px}
+.hero{border-radius:20px;border:1px solid var(--line);min-height:calc(100vh - 96px);padding:clamp(28px,6vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:radial-gradient(85% 110% at 88% 10%,rgba(110,231,197,.22),rgba(110,231,197,0) 58%),radial-gradient(60% 80% at 10% 95%,rgba(124,196,255,.12),rgba(124,196,255,0) 60%),var(--panel)}
+.hero-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero .tag{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.1em;background:var(--accent-dim);border:1px solid rgba(110,231,197,.25);padding:4px 12px;border-radius:999px;margin:0}
+.hero .tag.eu{color:var(--eu);background:var(--eu-bg);border-color:rgba(124,196,255,.28)}
+.hero-body{max-width:800px}
+.hero h1{font-size:clamp(54px,11vw,120px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+.hero .lead{font-size:clamp(20px,2.8vw,30px);font-weight:700;line-height:1.35;margin:20px 0 0;letter-spacing:-.01em}
+.hero .desc{font-size:15px;color:var(--muted);line-height:1.75;margin:14px 0 0;max-width:62ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .go{background:#fff;color:#000;border:0;border-radius:999px;padding:12px 24px;font-weight:600;font-size:14px;cursor:pointer}
+.hero .go.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.hero .go.secondary:hover{background:var(--panel3)}
+.hero-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+@media (max-width:820px){.hero-cards{grid-template-columns:1fr}}
+.hcard{background:rgba(6,8,7,.55);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.hcard strong{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+.hcard p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
+.hero .fine{font-size:12px;color:var(--muted);margin:0}
+
+/* Main workspace */
+main{padding:22px 20px 56px;max-width:1260px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.sec{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.sec .label{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.14em;margin:0 0 6px}
+.sec h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.panel h3{font-size:14px;font-weight:700}
+.lbl{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.field{width:100%;background:#0a0e0c;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.field:focus{border-color:var(--accent);outline:none}
+textarea.field{min-height:200px;resize:vertical;line-height:1.75}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 15px;font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--panel3)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.white{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.btn.sm{padding:5px 12px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:default}
+.hint{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.msg{font-size:13px;color:var(--bad);margin:10px 0 0}
+
+/* Jurisdiction Switcher */
+.regime-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media (max-width:760px){.regime-bar{grid-template-columns:1fr}}
+.regime-opt{text-align:left;background:#0a0e0c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.regime-opt:hover{border-color:#445a51}
+.regime-opt[aria-pressed=true]{background:var(--accent-dim);border-color:var(--accent)}
+.regime-opt strong{display:block;font-size:13px;color:var(--ink)}
+.regime-opt span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Presets */
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip-btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+.chip-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Legal boundary & privacy strip */
+.privacy-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:rgba(110,231,197,.06);border:1px solid rgba(110,231,197,.2);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:12px;color:var(--muted)}
+.privacy-strip strong{color:var(--accent)}
+.scope-check{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:12px;color:var(--muted);cursor:pointer}
+.scope-check input{margin-top:3px;accent-color:var(--accent)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:124px}
+.kpi span{font-size:11.5px;font-weight:500;color:var(--muted)}
+.kpi b{display:block;font-size:clamp(28px,3.8vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.kpi i{display:block;height:4px;border-radius:2px;background:var(--panel2);margin-top:8px;overflow:hidden}
+.kpi i u{display:block;height:100%;background:var(--accent)}
+
+/* Register controls & table */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.search-in{background:#0a0e0c;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;min-width:200px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th{font-size:11px;font-weight:600;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.04em}
+td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.claim{cursor:pointer}
+tr.claim:hover td{background:var(--panel2)}
+.id{font-size:12px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.codes{display:flex;flex-wrap:wrap;gap:4px}
+.code{font-size:11px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.code.eu{color:var(--eu);border-color:rgba(124,196,255,.35);background:var(--eu-bg)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;color:var(--muted)}
+.pill.ok{color:var(--ok);background:var(--ok-bg)}.pill.warn{color:var(--warn);background:var(--warn-bg)}.pill.bad{color:var(--bad);background:var(--bad-bg)}.pill.eu-ban{color:#ff6b6b;background:rgba(255,107,107,.16);border-color:#ff6b6b}
+.prog{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cite-tag{display:inline-block;font-size:10.5px;color:var(--muted);background:#0c1210;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-top:4px}
+
+/* Expanded claim detail */
+.detail td{background:#0b0f0d;padding:18px 20px 22px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media (max-width:820px){.detail-grid{grid-template-columns:1fr}}
+.info-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.info-box h4{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+.info-box p{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.info-box.rewrite{border-color:rgba(110,231,197,.35);background:rgba(110,231,197,.05)}
+.info-box.rewrite h4{color:var(--accent)}
+.info-box.alert{border-color:rgba(255,138,128,.4);background:rgba(255,138,128,.07)}
+.info-box.alert h4{color:var(--bad)}
+.detail h3{font-size:12.5px;font-weight:700;margin:14px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.needs{list-style:none;margin:0;padding:0}
+.needs li{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,190px) 135px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
+@media (max-width:860px){.needs li{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:fit-content}
+.seg button{border:0;background:transparent;padding:4px 11px;font-size:11.5px;cursor:pointer;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{color:#000;font-weight:700}
+.seg button[data-v=have][aria-pressed=true]{background:var(--ok)}
+.seg button[data-v=part][aria-pressed=true]{background:var(--warn)}
+.seg button[data-v=none][aria-pressed=true]{background:var(--bad)}
+.doc{background:#070a09;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;width:100%}
+.doc.exp-bad{border-color:var(--bad);color:var(--bad)}
+.doc.exp-warn{border-color:var(--warn);color:var(--warn)}
+.detail-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.legend span{font-size:11.5px;color:var(--ink);margin-right:8px;font-variant-numeric:tabular-nums;font-weight:600}
+.empty{color:var(--muted);margin:0;padding:16px;text-align:center}
+
+/* Manual add form */
+.add-claim-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.add-claim-bar input{flex:1;min-width:220px}
+
+/* Report paper */
+.report-mode-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.paper{background:#f8f9f7;color:#141a17;border-radius:16px;padding:34px 38px;max-width:900px;margin:0 auto;width:100%}
+@media (max-width:720px){.paper{padding:22px 18px}}
+.paper h2{font-size:20px;font-weight:700;margin-bottom:3px;color:#0e261f}
+.paper .sub{font-size:12px;color:#55635d;margin:0 0 18px}
+.paper h3{font-size:13px;font-weight:700;margin:20px 0 8px;padding-bottom:5px;border-bottom:1.5px solid #141a17;color:#0e261f}
+.kv{display:grid;grid-template-columns:135px minmax(0,1fr);gap:5px 12px;font-size:13px;margin:0}
+.kv dt{color:#55635d;font-weight:600}.kv dd{margin:0;overflow-wrap:anywhere}
+.paper table{min-width:0;font-size:12.5px}
+.paper td,.paper th{padding:7px 8px;border-bottom-color:#d4dcd8}
+.paper th{color:#485751;background:#eef3f0}
+.paper .id,.paper .note{color:#55635d}
+.paper .pill{color:#55635d;background:transparent}.paper .pill.ok{color:#156d42;background:#e6f5ed}.paper .pill.warn{color:#8a5500;background:#fdf3e1}.paper .pill.bad,.paper .pill.eu-ban{color:#a8241b;background:#fceae8}
+.paper ol{margin:0;padding-left:20px;font-size:12.5px}
+.paper li{margin-bottom:5px;overflow-wrap:anywhere}
+.paper .fine{font-size:11.5px;color:#55635d;margin:20px 0 0;padding-top:12px;border-top:1px solid #d4dcd8;line-height:1.6}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal h3{font-size:16px;margin-bottom:8px}
+.modal p{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;right:20px;z-index:50;background:#111b17;color:var(--ink);border:1px solid var(--accent);border-radius:12px;padding:10px 16px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.45);max-width:360px}
+
+/* Print / PDF Export */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff!important;color:#000!important}
+  .nav,.proj-bar,#view-home,#view-intake,#view-register,.sec,.report-mode-bar,.toast,.modal-bg{display:none!important}
+  #appmain,#view-report{display:block!important;padding:0!important;margin:0!important;max-width:none!important}
+  .paper{box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none!important;background:#fff!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="appbar">
+  <div class="brand-wrap">
+    <button type="button" class="word" id="goHome">VERISO</button>
+    <span class="ver-badge">v1.2 · 무료 공개판</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="점검 단계">
+    <button type="button" role="tab" id="tab-intake" data-tab="intake" aria-selected="false">1. 점검 대상</button>
+    <button type="button" role="tab" id="tab-register" data-tab="register" aria-selected="false">2. 주장 대장</button>
+    <button type="button" role="tab" id="tab-report" data-tab="report" aria-selected="false">3. 점검 보고서</button>
+  </nav>
+  <div class="nav-right">
+    <span class="save-indicator" id="saveState"><span class="save-dot"></span>로컬 저장됨</span>
+    <button type="button" class="cta" id="goStart2">새 문구 점검 →</button>
+  </div>
+</header>
+
+<!-- Agency Multi-Project Bar (shown inside workspace) -->
+<div class="proj-bar" id="projBar" hidden>
+  <div class="proj-left">
+    <strong style="color:var(--accent)">프로젝트(제품/SKU):</strong>
+    <select class="proj-select" id="projectSelect" aria-label="프로젝트 선택"></select>
+    <button type="button" class="btn sm" id="newProjectBtn">+ 새 프로젝트</button>
+    <button type="button" class="btn sm" id="delProjectBtn">현재 삭제</button>
+  </div>
+  <span class="legal-pill">무료·비영리 · 법 위반 여부를 판정하지 않는 기준 매핑·증빙 목록화 도구</span>
+</div>
+
+<section class="home" id="view-home">
+  <div class="hero">
+    <div class="hero-top">
+      <p class="tag">KR 2026 통합 가이드라인 (13유형)</p>
+      <p class="tag eu">EU ECGT 2024/825 · EU 655/2013 PIF</p>
+    </div>
+    <div class="hero-body">
+      <h1>Veriso</h1>
+      <p class="lead">환경 주장을 증빙으로 확인하고,<br>안전한 표현·팀 요청서·EU PIF 부속서까지 한 번에 정리합니다.</p>
+      <p class="desc">국내 공정위·기후부 통합 가이드라인(13개 유형)과 EU 소비자권한강화지침(ECGT)을 동시 대조합니다. 누락 정보, EU 금지주의 표현, 증빙 유효기간 만료를 짚고, 화장품 제품정보파일(PIF) 정리에 참고할 영문 부속서 초안까지 브라우저 안에서 만듭니다. 회원가입·결제 없이 무료로 쓸 수 있습니다.</p>
+      <div class="hero-actions">
+        <button class="go" id="goStart" type="button">내 문구 직접 점검하기 →</button>
+        <button class="go secondary" id="goDemoKr" type="button">국내 생활용품 샘플 보기</button>
+        <button class="go secondary" id="goDemoEu" type="button">EU 수출 화장품(영문) 샘플 보기</button>
+      </div>
+    </div>
+    <div>
+      <div class="hero-cards">
+        <div class="hcard">
+          <strong>KR + EU 듀얼 규제 &amp; 조항 근거 매핑</strong>
+          <p>국내 13개 유형(48개 실증 항목)과 EU ECGT 5대 금지·제한 조항을 국·영문 동시 탐지하고 모든 항목에 원문 근거를 표기합니다.</p>
+        </div>
+        <div class="hcard">
+          <strong>다중 프로젝트 · 유효기간 경보</strong>
+          <p>제품·SKU별로 대장을 나눠 관리하고, 시험성적서·인증서 유효기간 만료 또는 30일 이내 임박을 자동으로 표시합니다.</p>
+        </div>
+        <div class="hcard">
+          <strong>협업 출력 · 전문가 검토 요청</strong>
+          <p>품질팀 증빙 요청서, EU PIF 영문 부속서 초안, CSV/PDF 출력과 함께 고위험 건만 추린 전문가 검토 요청 요약을 만듭니다.</p>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:18px">Veriso v1.2 무료 공개판 · 유료 기능·결제·회원가입이 없습니다. 기본 점검과 입력 기록은 이 브라우저 안에서만 처리·저장되며 외부 서버로 전송되지 않습니다(Claude 앱 안에서 연 경우, AI 정밀 분석을 직접 누를 때만 문구가 Claude로 전달됩니다). 본 도구는 실증자료 사전점검용이며 법률 자문이나 법 위반 판정을 대체하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<main id="appmain" hidden>
+  <!-- STEP 1: INTAKE -->
+  <section id="view-intake" role="tabpanel" aria-labelledby="tab-intake">
+    <div class="sec">
+      <div>
+        <p class="label">01 · INTAKE &amp; REGIME</p>
+        <h2>적용 규제와 점검할 문구를 입력합니다.</h2>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="importJsonBtn" type="button">JSON 불러오기</button>
+        <input type="file" id="importJsonFile" accept=".json,application/json" hidden>
+        <button class="btn sm" id="exportJsonBtn" type="button">JSON 저장</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>1) 적용 규제 기준 선택</h3>
+        <span class="hint" style="margin:0">EU 수출 화장품·소비재는 '국내 + EU 통합'을 권장합니다.</span>
+      </div>
+      <div class="regime-bar" role="group" aria-label="규제 기준">
+        <button type="button" class="regime-opt" data-regime="both" aria-pressed="true">
+          <strong>국내 + EU 통합 점검 (권장)</strong>
+          <span>국내 13유형 + EU ECGT(2024/825) &amp; 화장품 클레임(655/2013)</span>
+        </button>
+        <button type="button" class="regime-opt" data-regime="kr" aria-pressed="false">
+          <strong>국내 통합 가이드라인 (KR)</strong>
+          <span>공정위·기후부 2026-11-30 기준 13유형 · 48항목</span>
+        </button>
+        <button type="button" class="regime-opt" data-regime="eu" aria-pressed="false">
+          <strong>EU ECGT 수출 기준 (EU)</strong>
+          <span>Directive (EU) 2024/825 · 영문/국문 클레임 및 PIF 실증</span>
+        </button>
+      </div>
+
+      <div class="panel-head" style="margin-top:18px">
+        <h3>2) 점검 대상 정보</h3>
+        <div class="preset-row" style="margin:0">
+          <span style="font-size:12px;color:var(--muted)">샘플 불러오기:</span>
+          <button type="button" class="chip-btn" id="loadSampleKr">국내 주방세제 (국문)</button>
+          <button type="button" class="chip-btn" id="loadSampleEu">EU 수출 K-뷰티 (영문)</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div>
+          <label class="lbl" for="productName">제품·브랜드명 (SKU)</label>
+          <input class="field" type="text" id="productName" placeholder="예: (가상) 새벽숲 주방세제 / SAMPLE-K Barrier Cream" autocomplete="off">
+        </div>
+        <div>
+          <label class="lbl" for="channel">게시 매체</label>
+          <select class="field" id="channel">
+            <option>온라인 상세페이지 (자사몰·스마트스토어)</option>
+            <option>EU 수출 판매 페이지 (Amazon EU · 현지몰)</option>
+            <option>제품 포장·라벨 (EU PIF 연계)</option>
+            <option>광고 (배너·SNS·영상)</option>
+            <option>보도자료·기업 ESG 페이지</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="reviewDate">점검일</label>
+          <input class="field" type="date" id="reviewDate">
+        </div>
+      </div>
+
+      <label class="lbl" for="adText">표시·광고 문구 원문 (국문·영문 모두 가능, 줄바꿈 또는 마침표 단위로 분석)</label>
+      <textarea class="field" id="adText" spellcheck="false" placeholder="상세페이지, 패키지, 수출용 영문 카피를 그대로 붙여넣으세요."></textarea>
+
+      <label class="scope-check">
+        <input type="checkbox" id="scopeAck" checked>
+        <span>본 점검은 가이드라인 기준 매핑 및 실증자료 보유 여부 정리용이며, 최종 법 위반 여부 판단은 변호사·EU 책임자(RP) 또는 공식 사전검토(한국환경산업기술원)를 통해 확인해야 함을 이해합니다.</span>
+      </label>
+
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="runRule" type="button">실증 점검 실행 →</button>
+        <button class="btn" id="runAi" type="button" hidden>AI 정밀 분석 (Claude)</button>
+        <button class="btn" id="clearAll" type="button">입력 초기화</button>
+      </div>
+      <p class="msg" id="errMsg" hidden></p>
+
+      <div class="privacy-strip">
+        <div><strong>미공개 문구 보호 (Local-First)</strong> · <span id="aiNote">기본 점검은 브라우저 안에서만 실행되고, 입력 내용은 이 브라우저에만 저장됩니다.</span></div>
+        <div>국내 실증자료 제출 기한: <strong>요청일부터 15일 이내</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: CLAIM REGISTER -->
+  <section id="view-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+    <div class="sec">
+      <div>
+        <p class="label">02 · CLAIM REGISTER</p>
+        <h2>환경 주장과 실증 상태를 한눈에 봅니다.</h2>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="exportCsvBtn" type="button">CSV(엑셀) 내보내기</button>
+        <button class="btn sm primary" id="goReportBtn" type="button">점검 보고서 보기 →</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <span>탐지된 환경 주장</span>
+        <b id="kAll">0</b>
+        <small id="kRegimeLbl">국내 + EU 통합</small>
+      </div>
+      <div class="kpi">
+        <span>실증 준비율</span>
+        <div>
+          <b id="kReady">0%</b>
+          <i><u id="kBar" style="width:0%"></u></i>
+        </div>
+        <small id="kReadySub">보유 0 / 전체 0 항목</small>
+      </div>
+      <div class="kpi">
+        <span>우선 검토 · EU 금지주의</span>
+        <b id="kHigh">0</b>
+        <small>포괄표현·상쇄 탄소중립·절대표현</small>
+      </div>
+      <div class="kpi">
+        <span>미확인·미보유 항목</span>
+        <b id="kOpen">0</b>
+        <small>품질·구매팀 확인 필요</small>
+      </div>
+      <div class="kpi">
+        <span>증빙 유효기간 경보</span>
+        <b id="kExp">0</b>
+        <small>만료 또는 30일 이내 임박</small>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="대장 필터">
+          <button type="button" data-f="all" aria-pressed="true">전체</button>
+          <button type="button" data-f="high" aria-pressed="false">우선 검토</button>
+          <button type="button" data-f="eu" aria-pressed="false">EU 주의</button>
+          <button type="button" data-f="open" aria-pressed="false">미완료</button>
+          <button type="button" data-f="exp" aria-pressed="false">유효기간 경보</button>
+        </div>
+        <input type="search" class="search-in" id="claimSearch" placeholder="문구·유형 코드 검색..." aria-label="문구 검색">
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>표시·광고 문구</th>
+              <th>유형 · EU 기준</th>
+              <th>위험도</th>
+              <th>실증 항목</th>
+              <th>판정</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="add-claim-bar">
+        <input type="text" class="field" id="manualSentence" placeholder="자동 탐지에서 놓친 환경 문구가 있다면 직접 추가하세요...">
+        <select class="field" id="manualType" style="width:auto;min-width:190px" aria-label="유형 선택"></select>
+        <button type="button" class="btn" id="addManualClaim">+ 주장 추가</button>
+      </div>
+      <p class="hint">행을 클릭하면 원문 근거 조항, 누락 정보, 안전한 표현 수정 가이드, 항목별 증빙 문서명·유효기간 입력란이 열립니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>적용 기준 코드표 (국내 13유형 · EU ECGT 5대 핵심 제한)</h3>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <!-- STEP 3: REPORT -->
+  <section id="view-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+    <div class="sec">
+      <div>
+        <p class="label">03 · REPORT &amp; HANDOFF</p>
+        <h2>점검 보고서 · EU PIF 부속서 · 팀 요청서</h2>
+      </div>
+      <div class="row">
+        <button class="btn" id="copyQaReq" type="button">품질·구매팀 증빙 요청서 복사</button>
+        <button class="btn" id="copyEscalate" type="button">전문가 검토 요청 요약 복사</button>
+        <button class="btn" id="copyReport" type="button">보고서 텍스트 복사</button>
+        <button class="btn white" id="printReport" type="button">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+
+    <div class="report-mode-bar" role="group" aria-label="보고서 양식">
+      <button type="button" class="btn sm primary" id="repModeKr" data-rmode="kr">표준 점검 보고서 (국문)</button>
+      <button type="button" class="btn sm" id="repModePif" data-rmode="pif">EU PIF 클레임 실증 부속서 초안 (영문)</button>
+    </div>
+
+    <article class="paper" id="paper"></article>
+  </section>
+</main>
+
+<footer style="text-align:center;font-size:11.5px;color:var(--muted);padding:18px 16px 28px;border-top:1px solid var(--line)">Veriso v1.2 · 무료·비영리 공개 시제품 · 결제·회원가입·광고 없음 · 대표 개발 이현지 · 법률 자문이 아닌 실증자료 사전점검 도구</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+const STORAGE_KEY = 'veriso_v1_2_workspace';
+
+/* 국내 2026 통합 가이드라인 13개 유형 (원문 조항 근거 포함) */
+const TYPES = [
+  {
+    n:1, name:'포괄적 환경성 표현', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/친환경|환경\s?친화|자연\s?친화|에코|\beco[-\s]?friendly\b|\beco\b|그린|\bgreen\b|지속\s?가능|\bsustainab(?:le|ility)\b|무독성|\bnon[-\s]?toxic\b|환경을\s?생각|planet[-\s]?friendly|earth[-\s]?friendly/i,
+    need:['개선 대상 특정(제품·포장·원료 중 무엇인지)','개선 범위와 객관적 근거 자료','일부 개선을 제품 전체로 확대하지 않았는지 확인'],
+    rewrite:'"친환경 제품" 대신 "용기에 PCR 재생 플라스틱 50% 적용(본품 제외)"처럼 구체적 부위·수치·근거로 한정하세요.'
+  },
+  {
+    n:2, name:'무함유 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/무첨가|무함유|미검출|불검출|프리(?!미엄)|\b[a-z-]+[-\s]?free\b|\bfree\s+of\b|제로\s?(?:웨이스트|플라스틱|탄소)|\bzero[-\s]+(?:waste|plastic|microplastics?|emissions?|carbon)\b|넣지\s?않|들어\s?있지\s?않|no\s+added|paraben[-\s]?free|microplastic[-\s]?free/i,
+    need:['대상 물질 특정','공인 시험성적서 등 객관적 분석 자료','허용기준 이하와 실제 무함유(검출한계)의 구분','대체 물질의 유해성 확인'],
+    rewrite:'"유해성분 불검출" 대신 "중금속 5종·미세플라스틱 불검출(공인시험기관 성적서 기준, 검출한계 명시)"로 기재하세요.'
+  },
+  {
+    n:3, name:'원료의 환경적 속성', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/천연|\bnatural\b|식물\s?(유래|성)|\bplant[-\s]?(?:based|derived)\b|자연\s?(유래|에서\s?온)|유기농|\borganic\b|바이오\s?(소재|플라스틱|매스)|\bbio[-\s]?based\b|재활용\s?(원료|소재|플라스틱|원단|섬유|페트)|재생\s?(원료|소재|플라스틱|섬유)|리사이클|\b(?:pcr|recycled)\s+(?:plastic|material|packaging|resin|pet|paper)/i,
+    need:['원료 종류 명시','원료 함량(%) 명시','적용 부위(본품/용기/캡 등) 명시','원료 증명 자료(원료성적서·인증서)'],
+    rewrite:'"자연 유래 성분 / 재활용 플라스틱" 대신 "정제수 포함 자연유래지수 92%(ISO 16128), 용기 본체 PCR PET 40%"처럼 비율과 부위를 밝히세요.'
+  },
+  {
+    n:4, name:'오존층 관련 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/오존|\bozone\b|프레온|\bcfc\b|\bhcfc\b/i,
+    need:['해당 물질의 실제 미사용 증빙 자료','법정 금지 물질 미사용을 자발적 개선으로 오인시키지 않았는지 확인'],
+    rewrite:'법령상 이미 사용이 금지된 물질의 미사용을 차별적 친환경 성과처럼 강조하는 표현은 삭제하세요.'
+  },
+  {
+    n:5, name:'에너지 관련 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/재생\s?에너지|\brenewable\s+energy\b|태양광|풍력|\bre100\b|에너지\s?(절감|절약|효율)|\benergy\s+(?:saving|efficient)\b|절전|저전력|고효율/i,
+    need:['에너지 종류와 재생에너지 비율','적용 공정(제조·물류 등) 명시','절감 주장의 비교 대상·기준 시점·산정 방법'],
+    rewrite:'"재생에너지 생산" 대신 "2025년 A공장 제조 전력의 60%를 태양광 REC로 조달"처럼 범위·기간·비율을 명시하세요.'
+  },
+  {
+    n:6, name:'물질 등의 감축 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/감축|저감|줄였|줄인|줄여|절감|감소|덜\s?(사용|쓰)|\breduc(?:ed|es|ing|tion)\b|\bless\s+(?:plastic|water|waste|packaging)/i,
+    need:['감축 대상 특정','감축량 또는 비율(%)의 산정 근거','비교 대상과 기준 시점 명시','적용 범위 명시','법적 의무에 따른 감축인지 확인'],
+    rewrite:'"플라스틱 30% 감축" 대신 "2024년 자사 기존 500ml 용기 대비 본품 용기 플라스틱 중량 30% 절감(캡 제외)"으로 구체화하세요.'
+  },
+  {
+    n:7, name:'탄소배출 관련 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/탄소|\bcarbon\b|\bco2\b|co₂|온실가스|\bghg\b|넷\s?제로|\bnet[-\s]?zero\b|기후\s?(중립|긍정)|\bclimate[-\s]?neutral\b/i,
+    need:['기준연도 명시','산정 범위(Scope 1~3 / 전과정)와 방법 자료','배출량 산정·인증과 실제 감축의 구분','상쇄(크레딧) 사용 여부 및 대상·수량·방법'],
+    rewrite:'상쇄 크레딧에 기반한 "탄소중립 제품" 표현은 EU에서 전면 금지됩니다. 실제 공정 감축 수치와 산정 기준(ISO 14067 등)만 기재하세요.'
+  },
+  {
+    n:8, name:'분해성 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/생분해|\bbiodegradab(?:le|ility)\b|광분해|분해되|분해\s?가능|퇴비화|\bcompostable\b|썩는/i,
+    need:['분해 방식(호기성/혐기성·산업퇴비화 등) 명시','분해 조건(온도·시설·기간·분해율) 명시','공인 시험성적서(예: ISO 14855, OECD 301B)','원료가 아닌 완제품 기준 시험 여부'],
+    rewrite:'"생분해 파우치" 대신 "산업용 퇴비화 조건(58℃, 180일)에서 90% 이상 생분해(ISO 14855 시험, 일반 가정·자연환경 제외)"로 조건을 명시하세요.'
+  },
+  {
+    n:9, name:'재활용 등의 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/재활용\s?(가능|이|할|됩|되)|분리배출|리필|\brefill(?:able)?\b|재사용|\breusable\b|다회용|업사이클|\bupcycl|\brecyclab(?:le|ility)\b/i,
+    need:['재활용 원료 사용과 사용 후 재활용 가능의 구분','재질 성분과 함량 명시','적용 대상(제품·포장재·일부) 명시','국내/현지 분리배출·리필의 실제 이용 가능성'],
+    rewrite:'"재활용 가능 용기" 대신 "본체 단일 PP 재질(펌프·라벨 분리 후 재활용 가능, 현지 분리배출 기준 준수)"로 예외 부품을 밝히세요.'
+  },
+  {
+    n:10, name:'환경성 관련 마크', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/인증|\bcertifi(?:ed|cation)\b|마크|환경표지|\bfsc\b|\bgots\b|\bgrs\b|\becocert\b|\bcosmos\b|\bvegan\b|라벨|\blabel\b|\bepd\b/i,
+    need:['인증기관과 정확한 인증 명칭·번호','인증 대상·범위 내 사용 여부','인증 유효기간 확인','자체 제작 마크 여부 확인 (EU는 제3자 미인증 자체 마크 금지)'],
+    rewrite:'마크 옆에 인증기관·인증번호·적용 부위(예: 단상자 FSC Mix 인증, #FSC-C000000)를 병기하고 자체 제작 에코 배지는 제거하세요.'
+  },
+  {
+    n:11, name:'비교 표현', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/최초|유일|최고|가장|대비|보다\s|\bcompared\s+to\b|\bmore\s+eco|\bfirst\b|\bonly\b|\bbest\b/i,
+    need:['비교 대상 특정(자사 기존 제품 vs 타사)','비교 기준과 기준 시점','비교 시험 방법과 동일 조건 여부','비교 결과 입증 자료'],
+    rewrite:'"기존 대비 개선" 시 비교 모델명·출시 연도·측정 항목을 본문 또는 인접 각주에 명확히 표기하세요.'
+  },
+  {
+    n:12, name:'인용 및 증언 표현', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장 / EU 655/2013',
+    re:/수상|선정|시험\s?(결과|성적)|테스트\s?(완료|결과)|연구\s?결과|임상|통계|추천|\btested\b|\bclinical\b|\baward|\bproven\b/i,
+    need:['출처와 시험·수여 주체 명시','시험 대상이 완제품 전체인지 원료·부품인지 구분','시험 결과의 효력과 적용 범위'],
+    rewrite:'"테스트 완료" 대신 "시험기관명·시험기간·대상(완제품/원료)·표본조건"을 함께 명시하세요.'
+  },
+  {
+    n:13, name:'사업자 자신에 관한 환경 표시', cite:'공정위·기후부 가이드라인(2026-11-30) 제4장',
+    re:/우리\s?(회사|브랜드)|당사|저희는|목표|약속|선언|20[2-5]\d년|\bby\s+20[2-5]\d\b|\bcommit(?:ted|ment)\b|\bpledge\b|\bwill\s+achieve\b/i,
+    need:['구체적 사실 근거(현재 실적)','미래 목표의 실행계획·예산·중간목표·기한','현재 실적과 미래 목표의 명확한 구분','일부 상품의 환경성을 브랜드 전체로 확대하지 않았는지 확인'],
+    rewrite:'"2030년 탄소중립 달성" 같은 미래 주장은 공개된 단계별 이행계획·자원배분·독립 제3자 정기검증(EU ECGT 필수)이 없으면 삭제하세요.'
+  }
+];
+
+/* EU ECGT (Directive (EU) 2024/825, 2026-09-27 시행) + EU 655/2013 화장품 클레임 */
+const EU_RULES = [
+  {
+    id:'EU-01', name:'포괄적 환경 주장 금지 (Generic Claims)', cite:'Directive (EU) 2024/825 Annex I (4a)',
+    severity:'ban',
+    re:/친환경|에코|그린|지속\s?가능|무독성|\beco[-\s]?friendly\b|\bgreen\b|\bsustainab(?:le|ility)\b|\bplanet[-\s]?friendly\b|\bnature[-\s]?friendly\b|\b100\s?%\s*(?:eco|green|친환경)/i,
+    need:['EU 공인 우수 환경성 입증(EU Ecolabel 등) 또는 구체적·검증된 속성으로 문구 대체']
+  },
+  {
+    id:'EU-02', name:'상쇄 기반 탄소중립·넷제로 전면 금지 (Offset Ban)', cite:'Directive (EU) 2024/825 Annex I (4c)',
+    severity:'ban',
+    re:/탄소\s?중립|넷\s?제로|기후\s?중립|\bcarbon[-\s]?neutral\b|\bclimate[-\s]?neutral\b|\bnet[-\s]?zero\b|\bco2[-\s]?neutral\b|offset/i,
+    need:['탄소상쇄(크레딧)에 의존한 제품 중립성 주장 즉시 삭제(EU 전면 금지, 예외 없음)']
+  },
+  {
+    id:'EU-03', name:'미인증 자체 지속가능성 라벨 금지 (Self-made Labels)', cite:'Directive (EU) 2024/825 Annex I (2a)',
+    severity:'ban',
+    re:/자체\s?(인증|마크|라벨)|에코\s?배지|\bself[-\s]?certified\b|\bin[-\s]?house\s+(?:label|badge|seal)\b|\beco[-\s]?badge\b|\bgreen\s+seal\b/i,
+    need:['제3자 인증 체계 또는 공공기관 기반 라벨 여부 확인 (자체 제작 에코 마크 삭제)']
+  },
+  {
+    id:'EU-04', name:'미래 환경 성과 주장 엄격 요건 (Future Claims)', cite:'Directive (EU) 2024/825 Art. 6(2)(d)',
+    severity:'warn',
+    re:/20[2-5]\d년|\bby\s+20[2-5]\d\b|달성하겠|목표|약속|\bcommit(?:ted|ment)\b|\bpledge\b|\bwill\s+become\b/i,
+    need:['공개된 이행계획(측정 가능한 중간목표·예산·기한) 및 독립 제3자 정기검증 결과 공개 링크 확보']
+  },
+  {
+    id:'EU-05', name:'부분 개선의 전체 확대 금지 (Whole-Product Scope)', cite:'Directive (EU) 2024/825 Annex I (4b) / EU 655/2013',
+    severity:'warn',
+    re:/100\s?%|전체|완전|포장|용기|파우치|리필|\bpackaging\b|\bbottle\b|\brefill\b|\bentire\b/i,
+    need:['개선 범위가 제품 전체인지 포장/특정 원료인지 판매 시점(PDP) 및 PIF에 명확히 한정 표기']
+  }
+];
+
+const TYPE = Object.fromEntries(TYPES.map(t=>[t.n, t]));
+const EU_MAP = Object.fromEntries(EU_RULES.map(r=>[r.id, r]));
+const code = n => 'T' + String(n).padStart(2,'0');
+const HIGH_RE = /100\s?%|완전|전혀|절대|무첨가|무함유|제로\s?(?:웨이스트|플라스틱|탄소)|\bzero[-\s]+(?:waste|plastic|emissions?|carbon)\b|\b[a-z-]+[-\s]free\b|불검출|미검출|친환경|탄소\s?중립|넷\s?제로|\bcarbon[-\s]?neutral\b|\bnet[-\s]?zero\b|무독성|생분해|\bbiodegradable\b/i;
+
+const SAMPLES = {
+  kr: {
+    regime: 'both',
+    product: '(가상) 새벽숲 주방세제',
+    channel: '온라인 상세페이지 (자사몰·스마트스토어)',
+    text: [
+      '100% 친환경 주방세제, 자연에서 온 성분만 담았습니다.',
+      '미세플라스틱 무첨가, 유해성분 불검출.',
+      '용기는 재활용 플라스틱으로 만들었고 사용 후에도 재활용 가능합니다.',
+      '기존 제품 대비 탄소 배출을 30% 줄였습니다.',
+      '생분해되는 리필 파우치를 제공합니다.',
+      '우리 브랜드는 2030년까지 탄소중립을 달성하겠습니다.',
+      '세척력은 그대로, 향은 레몬과 라임 두 가지입니다.'
+    ].join('\n')
+  },
+  eu: {
+    regime: 'both',
+    product: '(가상) SAMPLE-K Barrier Cream (EU Export)',
+    channel: 'EU 수출 판매 페이지 (Amazon EU · 현지몰)',
+    text: [
+      '100% eco-friendly and sustainable barrier cream made with natural plant-derived ingredients.',
+      'Certified carbon-neutral product achieved through verified carbon offset credits.',
+      'Paraben-free and microplastic-free formula, clinically tested for sensitive skin.',
+      'Our bottle uses recycled plastic and carries our in-house Green Seal eco-badge.',
+      'Biodegradable refill pouch reduces plastic waste by 45% compared to our previous jar.',
+      'SAMPLE-K pledges to achieve net-zero emissions across our brand by 2030.',
+      'Lightweight texture absorbs quickly with zero sticky residue.'
+    ].join('\n')
+  }
+};
+
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+};
+
+function createProjectObj(name, channel, regime, text, sampleTag){
+  return {
+    id: 'prj-' + Date.now() + '-' + Math.floor(Math.random()*1000),
+    regime: regime || 'both',
+    product: name || '신규 제품 점검',
+    channel: channel || '온라인 상세페이지 (자사몰·스마트스토어)',
+    date: today(),
+    text: text || '',
+    claims: [],
+    sampleTag: sampleTag || ''
+  };
+}
+
+let workspace = {
+  activeId: '',
+  projects: [],
+  tab: 'home',
+  open: 0,
+  filter: 'all',
+  search: '',
+  reportMode: 'kr',
+  proxyEndpoint: ''
+};
+
+const $ = id => document.getElementById(id);
+function el(tag, attrs, kids){
+  const e = document.createElement(tag);
+  for(const k in attrs || {}){
+    if(k === 'text') e.textContent = attrs[k];
+    else if(k === 'class') e.className = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(c => e.appendChild(c));
+  return e;
+}
+
+function activeProject(){
+  let p = workspace.projects.find(x => x.id === workspace.activeId);
+  if(!p && workspace.projects.length){ p = workspace.projects[0]; workspace.activeId = p.id; }
+  return p;
+}
+
+let toastTimer = null;
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.hidden = true; }, 2800);
+}
+
+function saveLocal(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+    $('saveState').innerHTML = '<span class="save-dot"></span>로컬 저장됨';
+  } catch(e){
+    $('saveState').textContent = '세션 메모리 모드';
+  }
+}
+
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const parsed = JSON.parse(raw);
+    if(parsed && Array.isArray(parsed.projects) && parsed.projects.length){
+      workspace = Object.assign(workspace, parsed);
+      return true;
+    }
+  } catch(e){}
+  return false;
+}
+
+function splitSentences(t){
+  return String(t)
+    .replace(/([.!?。])\s+/g, '$1\n')
+    .split(/\n+/)
+    .map(s => s.trim())
+    .filter(s => s.length > 3);
+}
+
+function detectMissing(sentence, krTypes, euIds){
+  const miss = [];
+  if(krTypes.includes(1) && !/포장|용기|본품|원료|캡|라벨|bottle|packaging|formula/i.test(sentence)){
+    miss.push('개선 적용 부위(본품/포장/원료) 미특정');
+  }
+  if(krTypes.includes(3) && !/\d+\s?%/.test(sentence)){
+    miss.push('원료 함량(%) 수치 미기재');
+  }
+  if((krTypes.includes(6) || krTypes.includes(11)) && !/20\d\d|기존\s?[가-힣a-zA-Z0-9]+모델|previous\s+\w+\s+20\d\d/i.test(sentence)){
+    miss.push('비교 기준 시점·정확한 비교 모델 미기재');
+  }
+  if(krTypes.includes(7) && !/iso\s?1406|scope|전과정|lca/i.test(sentence)){
+    miss.push('탄소 산정 범위(Scope/LCA)·기준연도 미기재');
+  }
+  if(krTypes.includes(8) && !/℃|일|days|iso\s?14855|oecd|산업|퇴비/i.test(sentence)){
+    miss.push('생분해 조건(온도·기간·시설·분해율) 미기재');
+  }
+  if(krTypes.includes(10) && !/#|제\s?\d+호|인증번호|cert/i.test(sentence)){
+    miss.push('인증기관·인증번호·적용범위 미기재');
+  }
+  if(euIds.includes('EU-02')) miss.push('EU ECGT 상쇄 기반 탄소중립 전면 금지 해당');
+  if(euIds.includes('EU-03')) miss.push('EU ECGT 미인증 자체 에코 라벨 금지 해당');
+  if(euIds.includes('EU-04') && !/검증|verif|plan|계획|http|link/i.test(sentence)){
+    miss.push('미래 목표 이행계획 및 제3자 검증 링크 부재');
+  }
+  return miss;
+}
+
+function analyzeProject(proj){
+  const keep = {};
+  (proj.claims || []).forEach(c => { keep[c.sentence] = {ev:c.ev, docs:c.docs, exp:c.exp}; });
+  const out = [];
+  splitSentences(proj.text).forEach(s => {
+    const krTypes = (proj.regime === 'kr' || proj.regime === 'both') ? TYPES.filter(t => t.re.test(s)).map(t => t.n) : [];
+    const euIds = (proj.regime === 'eu' || proj.regime === 'both') ? EU_RULES.filter(r => r.re.test(s)).map(r => r.id) : [];
+    if(krTypes.length || euIds.length){
+      const k = keep[s] || {};
+      out.push({sentence:s, types:krTypes, eu:euIds, missing:detectMissing(s, krTypes, euIds), ev:k.ev||{}, docs:k.docs||{}, exp:k.exp||{}});
+    }
+  });
+  proj.claims = out;
+  workspace.open = out.length ? 0 : -1;
+  saveLocal();
+}
+
+function seedKrSample(proj){
+  if(proj.claims[0]){
+    proj.claims[0].ev = {'1-0':'part', '3-0':'have'};
+    proj.claims[0].docs = {'3-0':'원료성적서(MSDS/COA) 예시'};
+    proj.claims[0].exp = {'3-0':'2026-12-31'};
+  }
+  if(proj.claims[1]){
+    proj.claims[1].ev = {'2-0':'have','2-1':'have','2-2':'part','2-3':'none'};
+    proj.claims[1].docs = {'2-1':'공인시험기관 시험성적서 (예시)'};
+    proj.claims[1].exp = {'2-1':'2027-06-30'};
+  }
+}
+
+function seedEuSample(proj){
+  if(proj.claims[1]){
+    proj.claims[1].ev = {'7-3':'none', 'EU-02-0':'none'};
+  }
+  if(proj.claims[2]){
+    proj.claims[2].ev = {'2-0':'have', '2-1':'have', '12-0':'part'};
+    proj.claims[2].docs = {'2-1':'Accredited lab test report (sample)'};
+    proj.claims[2].exp = {'2-1':'2026-12-28'};
+  }
+}
+
+function needsOf(c){
+  const list = [];
+  (c.types || []).forEach(n => {
+    if(!TYPE[n]) return;
+    TYPE[n].need.forEach((txt, i) => list.push({key: n+'-'+i, txt, group: code(n)+' '+TYPE[n].name, cite: TYPE[n].cite, isEu:false}));
+  });
+  (c.eu || []).forEach(id => {
+    const r = EU_MAP[id];
+    if(!r) return;
+    r.need.forEach((txt, i) => list.push({key: id+'-'+i, txt, group: id+' '+r.name, cite: r.cite, isEu:true}));
+  });
+  return list;
+}
+
+function statusOf(c){
+  const ns = needsOf(c);
+  if(!ns.length) return 'unk';
+  const v = ns.map(x => c.ev[x.key] || '');
+  if(v.some(x => x === 'none')) return 'bad';
+  if(v.every(x => x === 'have')) return 'ok';
+  if(v.some(x => x)) return 'warn';
+  return 'unk';
+}
+
+function expiryState(dateStr){
+  if(!dateStr) return '';
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  const target = new Date(dateStr + 'T00:00:00');
+  const diffDays = Math.ceil((target - now) / 86400000);
+  if(diffDays < 0) return 'expired';
+  if(diffDays <= 30) return 'soon';
+  return 'ok';
+}
+
+function claimHasExpiryAlert(c){
+  return needsOf(c).some(x => {
+    const st = expiryState(c.exp && c.exp[x.key]);
+    return st === 'expired' || st === 'soon';
+  });
+}
+
+function hasEuBan(c){ return (c.eu || []).some(id => EU_MAP[id] && EU_MAP[id].severity === 'ban'); }
+function isHighPriority(c){ return HIGH_RE.test(c.sentence) || hasEuBan(c); }
+
+const LABEL = {ok:'실증 갖춤', warn:'보완 필요', bad:'증빙 없음', unk:'확인 전'};
+const EVL = {have:'보유', part:'부족', none:'없음', '':'확인 전'};
+const EV = [['have','보유'],['part','부족'],['none','없음']];
+const REGIME_LABEL = {both:'국내 13유형 + EU ECGT 통합', kr:'국내 2026 통합 가이드라인 (13유형)', eu:'EU ECGT (Directive 2024/825)'};
+
+function totals(proj){
+  let all = 0, have = 0, open = 0, high = 0, exp = 0;
+  (proj.claims || []).forEach(c => {
+    if(isHighPriority(c)) high++;
+    needsOf(c).forEach(x => {
+      all++;
+      const v = c.ev[x.key] || '';
+      if(v === 'have') have++;
+      if(v === '' || v === 'none') open++;
+      const es = expiryState(c.exp && c.exp[x.key]);
+      if(es === 'expired' || es === 'soon') exp++;
+    });
+  });
+  return {all, have, open, high, exp, pct: all ? Math.round(have / all * 100) : 0};
+}
+
+function docNo(proj){
+  return 'VS-' + String(proj.date || today()).replace(/-/g,'') + '-' + (proj.regime === 'eu' ? 'EU' : proj.regime === 'kr' ? 'KR' : 'DUAL');
+}
+
+function renderProjectBar(){
+  const sel = $('projectSelect');
+  sel.textContent = '';
+  workspace.projects.forEach(p => {
+    sel.appendChild(el('option', {value:p.id, text:(p.product || '(제목 없음)') + ' [' + p.claims.length + '건]'}));
+  });
+  sel.value = workspace.activeId;
+}
+
+function renderRegimeButtons(){
+  const p = activeProject();
+  document.querySelectorAll('.regime-opt').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.regime === p.regime));
+  });
+}
+
+function renderRegister(){
+  const p = activeProject();
+  const t = totals(p);
+  $('kAll').textContent = p.claims.length;
+  $('kRegimeLbl').textContent = REGIME_LABEL[p.regime];
+  $('kReady').textContent = t.pct + '%';
+  $('kBar').style.width = t.pct + '%';
+  $('kReadySub').textContent = '보유 ' + t.have + ' / 전체 ' + t.all + ' 항목';
+  $('kHigh').textContent = t.high;
+  $('kOpen').textContent = t.open;
+  $('kExp').textContent = t.exp;
+  $('kExp').style.color = t.exp > 0 ? 'var(--warn)' : 'var(--ink)';
+
+  document.querySelectorAll('.filters button').forEach(b => {
+    b.setAttribute('aria-pressed', String((workspace.filter || 'all') === b.dataset.f));
+  });
+
+  const tb = $('rows');
+  tb.textContent = '';
+  const q = (workspace.search || '').trim().toLowerCase();
+  const visible = p.claims.map((c, i) => ({c, i})).filter(({c}) => {
+    const st = statusOf(c);
+    if(workspace.filter === 'high' && !isHighPriority(c)) return false;
+    if(workspace.filter === 'eu' && !(c.eu && c.eu.length)) return false;
+    if(workspace.filter === 'open' && st === 'ok') return false;
+    if(workspace.filter === 'exp' && !claimHasExpiryAlert(c)) return false;
+    if(q){
+      const hay = (c.sentence + ' ' + c.types.map(n => code(n)+' '+TYPE[n].name).join(' ') + ' ' + (c.eu||[]).join(' ')).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if(!visible.length){
+    const msg = !p.claims.length
+      ? '탐지된 환경 주장이 없습니다. [1. 점검 대상]에서 문구를 입력하거나 아래에서 직접 추가하세요.'
+      : '현재 필터/검색 조건에 해당하는 주장이 없습니다.';
+    tb.appendChild(el('tr', {}, [el('td', {colspan:'6'}, [el('p', {class:'empty', text:msg})])]));
+    return;
+  }
+
+  visible.forEach(({c, i}) => {
+    const st = statusOf(c);
+    const ns = needsOf(c);
+    const done = ns.filter(x => c.ev[x.key] === 'have').length;
+    const ban = hasEuBan(c);
+    const hi = isHighPriority(c);
+
+    const badgeKids = [];
+    (c.types || []).forEach(n => badgeKids.push(el('span', {class:'code', title:TYPE[n].name, text:code(n)})));
+    (c.eu || []).forEach(id => badgeKids.push(el('span', {class:'code eu', title:EU_MAP[id].name, text:id})));
+
+    const riskClass = ban ? 'pill eu-ban' : (hi ? 'pill bad' : 'pill');
+    const riskText = ban ? 'EU 금지주의' : (hi ? '우선 검토' : '보통');
+
+    const sentTd = el('td', {}, [document.createTextNode(c.sentence)]);
+    if(claimHasExpiryAlert(c)){
+      sentTd.appendChild(document.createElement('br'));
+      sentTd.appendChild(el('span', {class:'pill warn', style:'margin-top:4px', text:'유효기간 만료/임박'}));
+    }
+
+    const tr = el('tr', {class:'claim', tabindex:'0', 'aria-expanded':String(workspace.open === i)}, [
+      el('td', {class:'id', text:'EC-' + String(i+1).padStart(3,'0')}),
+      sentTd,
+      el('td', {}, [el('div', {class:'codes'}, badgeKids)]),
+      el('td', {}, [el('span', {class:riskClass, text:riskText})]),
+      el('td', {class:'prog', text:done + ' / ' + ns.length}),
+      el('td', {}, [el('span', {class:'pill ' + st, text:LABEL[st]})])
+    ]);
+
+    const toggle = () => { workspace.open = (workspace.open === i) ? -1 : i; renderRegister(); };
+    tr.addEventListener('click', toggle);
+    tr.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+    tb.appendChild(tr);
+
+    if(workspace.open !== i) return;
+
+    const box = el('td', {colspan:'6'});
+    const grid = el('div', {class:'detail-grid'});
+    const missBox = el('div', {class:'info-box' + (c.missing && c.missing.length ? ' alert' : '')});
+    missBox.appendChild(el('h4', {text:'자동 감지된 누락 정보 · 리스크'}));
+    missBox.appendChild(el('p', {
+      text: (c.missing && c.missing.length)
+        ? '• ' + c.missing.join('  /  • ')
+        : '문구 상 명백한 누락 패턴은 감지되지 않았으나, 아래 실증 항목 보유 여부를 확인하세요.'
+    }));
+    grid.appendChild(missBox);
+
+    const rewriteTips = (c.types || []).map(n => TYPE[n] && TYPE[n].rewrite).filter(Boolean);
+    const rwBox = el('div', {class:'info-box rewrite'});
+    rwBox.appendChild(el('h4', {text:'안전한 표현 수정 가이드 (Safe-Copy Hint)'}));
+    rwBox.appendChild(el('p', {
+      text: rewriteTips.length ? rewriteTips[0] : '구체적인 적용 부위·비율·공인 시험 근거를 문구 옆에 명시하고, 상쇄 기반 중립성 표현은 삭제하세요.'
+    }));
+    grid.appendChild(rwBox);
+    box.appendChild(grid);
+
+    const groups = [];
+    (c.types || []).forEach(n => {
+      if(TYPE[n]) groups.push({title: code(n) + '  ' + TYPE[n].name, cite: TYPE[n].cite, isEu:false, items: TYPE[n].need.map((txt, j)=>({key:n+'-'+j, txt}))});
+    });
+    (c.eu || []).forEach(id => {
+      const r = EU_MAP[id];
+      if(r) groups.push({title: id + '  ' + r.name, cite: r.cite, isEu:true, items: r.need.map((txt, j)=>({key:id+'-'+j, txt}))});
+    });
+
+    groups.forEach(g => {
+      const h = el('h3', {});
+      if(g.isEu) h.appendChild(el('span', {class:'code eu', text:'EU ECGT'}));
+      h.appendChild(document.createTextNode(g.title));
+      h.appendChild(el('span', {class:'cite-tag', text:'근거: ' + g.cite}));
+      box.appendChild(h);
+
+      const ul = el('ul', {class:'needs'});
+      g.items.forEach(item => {
+        const seg = el('div', {class:'seg', role:'group', 'aria-label':'보유 상태'});
+        EV.forEach(([v, lab]) => {
+          const b = el('button', {type:'button', 'data-v':v, 'aria-pressed':String((c.ev[item.key]||'') === v), text:lab});
+          b.addEventListener('click', e => {
+            e.stopPropagation();
+            c.ev[item.key] = (c.ev[item.key] === v) ? '' : v;
+            saveLocal();
+            renderRegister();
+          });
+          seg.appendChild(b);
+        });
+
+        const doc = el('input', {class:'doc', type:'text', placeholder:'증빙 문서명 (예: 시험성적서 번호)', 'aria-label':'증빙 문서명'});
+        doc.value = c.docs[item.key] || '';
+        doc.addEventListener('click', e => e.stopPropagation());
+        doc.addEventListener('input', () => { c.docs[item.key] = doc.value; saveLocal(); });
+
+        const expVal = (c.exp && c.exp[item.key]) || '';
+        const es = expiryState(expVal);
+        const expClass = es === 'expired' ? 'doc exp-bad' : (es === 'soon' ? 'doc exp-warn' : 'doc');
+        const exp = el('input', {class:expClass, type:'date', title: es === 'expired' ? '유효기간 만료됨' : es === 'soon' ? '30일 이내 만료 임박' : '유효기간 만료일', 'aria-label':'유효기간 만료일'});
+        exp.value = expVal;
+        exp.addEventListener('click', e => e.stopPropagation());
+        exp.addEventListener('change', () => { c.exp = c.exp || {}; c.exp[item.key] = exp.value; saveLocal(); renderRegister(); });
+
+        ul.appendChild(el('li', {}, [el('span', {text:item.txt}), seg, doc, exp]));
+      });
+      box.appendChild(ul);
+    });
+
+    const foot = el('div', {class:'detail-foot'});
+    foot.appendChild(el('span', {class:'hint', style:'margin:0', text:'유효기간이 만료되었거나 30일 이내 임박한 증빙은 노란색/빨간색 테두리로 표시됩니다.'}));
+    const delBtn = el('button', {type:'button', class:'btn sm', text:'이 주장 항목 삭제'});
+    delBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      p.claims.splice(i, 1);
+      workspace.open = -1;
+      saveLocal();
+      renderProjectBar();
+      renderRegister();
+      showToast('주장 항목을 삭제했습니다.');
+    });
+    foot.appendChild(delBtn);
+    box.appendChild(foot);
+
+    tb.appendChild(el('tr', {class:'detail'}, [box]));
+  });
+}
+
+function renderReport(){
+  const p = activeProject();
+  const paper = $('paper');
+  paper.textContent = '';
+  const t = totals(p);
+  const isPif = (workspace.reportMode === 'pif');
+
+  $('repModeKr').className = 'btn sm' + (!isPif ? ' primary' : '');
+  $('repModePif').className = 'btn sm' + (isPif ? ' primary' : '');
+
+  if(isPif){
+    paper.appendChild(el('h2', {text:'EU PIF Annex — Environmental Claim Substantiation Register'}));
+    paper.appendChild(el('p', {class:'sub', text:'Document No. ' + docNo(p) + '-PIF · Prepared for EU Responsible Person (RP) & CPNP Dossier Review'}));
+    const kv = el('dl', {class:'kv'});
+    [
+      ['Product / SKU', p.product || '(Not specified)'],
+      ['Distribution Channel', p.channel],
+      ['Audit Date', p.date],
+      ['Applicable Framework', 'Directive (EU) 2024/825 (ECGT, in force 2026-09-27) & Regulation (EU) No 655/2013 (Cosmetic Claims)'],
+      ['Substantiation Rate', t.pct + '% (' + t.have + ' / ' + t.all + ' items documented)']
+    ].forEach(([k, v]) => { kv.appendChild(el('dt', {text:k})); kv.appendChild(el('dd', {text:v})); });
+    paper.appendChild(el('h3', {text:'1. Product & Regulatory Scope'}));
+    paper.appendChild(kv);
+
+    paper.appendChild(el('h3', {text:'2. Claim-by-Claim Substantiation Matrix'}));
+    const body = el('tbody');
+    p.claims.forEach((c, i) => {
+      const st = statusOf(c);
+      const euTags = (c.eu || []).map(id => id + ' (' + EU_MAP[id].cite + ')').join('; ') || 'General Substantiation (EU 655/2013)';
+      const docs = needsOf(c).map(x => c.docs[x.key] ? c.docs[x.key] + (c.exp && c.exp[x.key] ? ' [Exp: '+c.exp[x.key]+']' : '') : '').filter(Boolean).join('; ') || 'Pending Evidence';
+      body.appendChild(el('tr', {}, [
+        el('td', {class:'id', text:'EC-' + String(i+1).padStart(3,'0')}),
+        el('td', {text:c.sentence}),
+        el('td', {text:euTags}),
+        el('td', {text:docs}),
+        el('td', {}, [el('span', {class:'pill ' + (hasEuBan(c) ? 'eu-ban' : st), text: hasEuBan(c) ? 'PROHIBITED RISK' : (st === 'ok' ? 'READY' : 'GAP')})])
+      ]));
+    });
+    paper.appendChild(el('div', {class:'tablewrap'}, [
+      el('table', {}, [
+        el('thead', {}, [el('tr', {}, ['ID','Claim Text','ECGT / 655/2013 Trigger','Supporting Dossier & Expiry','Status'].map(h => el('th', {text:h})))]),
+        body
+      ])
+    ]));
+
+    paper.appendChild(el('p', {
+      class:'fine',
+      text:'Disclaimer: This annex is a draft pre-check inventory generated by Veriso v1.2 (free, non-commercial tool) to help organise substantiation evidence for internal QA and review by the EU Responsible Person (RP). It is not legal advice and not a compliance certification under EU law.'
+    }));
+    return;
+  }
+
+  paper.appendChild(el('h2', {text:'환경성 표시·광고 실증 사전점검 보고서'}));
+  paper.appendChild(el('p', {class:'sub', text:'문서번호 ' + docNo(p) + ' · Veriso v1.2 무료 공개판' + (p.sampleTag ? ' · 예시 데이터 포함' : '')}));
+
+  const kv = el('dl', {class:'kv'});
+  [
+    ['점검 대상', p.product || '(미입력)'],
+    ['게시 매체', p.channel],
+    ['점검일', p.date],
+    ['적용 기준', REGIME_LABEL[p.regime]],
+    ['법령·지침 근거', '공정거래위원회·기후에너지환경부 통합 가이드라인(2026-11-30) / EU ECGT Directive (EU) 2024/825(2026-09-27 시행)']
+  ].forEach(([k, v]) => { kv.appendChild(el('dt', {text:k})); kv.appendChild(el('dd', {text:v})); });
+  paper.appendChild(el('h3', {text:'1. 점검 개요'}));
+  paper.appendChild(kv);
+
+  paper.appendChild(el('h3', {text:'2. 실증 준비 요약'}));
+  const cnt = {ok:0, warn:0, bad:0, unk:0};
+  p.claims.forEach(c => cnt[statusOf(c)]++);
+  const sum = el('table', {}, [
+    el('thead', {}, [el('tr', {}, ['환경 주장','실증 준비율','실증 갖춤','보완 필요','증빙 없음','유효기간 경보'].map(h => el('th', {text:h})))]),
+    el('tbody', {}, [el('tr', {}, [p.claims.length+'건', t.pct+'% ('+t.have+'/'+t.all+')', cnt.ok+'건', cnt.warn+'건', cnt.bad+'건', t.exp+'건'].map(v => el('td', {text:v})))])
+  ]);
+  paper.appendChild(el('div', {class:'tablewrap'}, [sum]));
+
+  paper.appendChild(el('h3', {text:'3. 주장별 점검 결과 및 근거 조항'}));
+  const body = el('tbody');
+  p.claims.forEach((c, i) => {
+    const st = statusOf(c);
+    const labels = [
+      ...(c.types || []).map(n => code(n) + ' ' + TYPE[n].name),
+      ...(c.eu || []).map(id => id + ' ' + EU_MAP[id].name)
+    ].join(', ');
+    body.appendChild(el('tr', {}, [
+      el('td', {class:'id', text:'EC-' + String(i+1).padStart(3,'0')}),
+      el('td', {text:c.sentence}),
+      el('td', {text:labels}),
+      el('td', {}, [el('span', {class:'pill ' + (hasEuBan(c) ? 'eu-ban' : st), text: hasEuBan(c) ? 'EU 금지주의 / ' + LABEL[st] : LABEL[st]})])
+    ]));
+  });
+  if(!p.claims.length) body.appendChild(el('tr', {}, [el('td', {colspan:'4', text:'점검된 환경 주장이 없습니다.'})]));
+  paper.appendChild(el('div', {class:'tablewrap'}, [
+    el('table', {}, [
+      el('thead', {}, [el('tr', {}, ['ID','문구','적용 유형 · EU 기준','판정'].map(h => el('th', {text:h})))]),
+      body
+    ])
+  ]));
+
+  paper.appendChild(el('h3', {text:'4. 보완·확보가 필요한 실증 항목 (품질·구매팀 확인 대상)'}));
+  const ol = el('ol');
+  p.claims.forEach((c, i) => {
+    needsOf(c).forEach(x => {
+      const v = c.ev[x.key] || '';
+      if(v !== 'have'){
+        ol.appendChild(el('li', {text:'EC-' + String(i+1).padStart(3,'0') + ' · [' + x.group + '] ' + x.txt + ' — 현재 상태: ' + EVL[v]}));
+      }
+    });
+  });
+  paper.appendChild(ol.children.length ? ol : el('p', {class:'note', text:'보완이 필요한 항목이 없습니다.'}));
+
+  paper.appendChild(el('h3', {text:'5. 확보된 증빙 문서 목록 (유효기간 포함)'}));
+  const dl = el('ol');
+  p.claims.forEach((c, i) => {
+    needsOf(c).forEach(x => {
+      if(c.docs[x.key]){
+        const expVal = c.exp && c.exp[x.key];
+        const es = expiryState(expVal);
+        const expTxt = expVal ? ' (유효기간: ' + expVal + (es==='expired'?' · 만료됨':es==='soon'?' · 만료임박':'') + ')' : '';
+        dl.appendChild(el('li', {text:'EC-' + String(i+1).padStart(3,'0') + ' · ' + x.txt + ': ' + c.docs[x.key] + expTxt}));
+      }
+    });
+  });
+  paper.appendChild(dl.children.length ? dl : el('p', {class:'note', text:'기록된 증빙 문서가 없습니다.'}));
+
+  paper.appendChild(el('p', {
+    class:'fine',
+    text:'※ 법적 경계 및 면책 고지: 본 보고서는 광고·상세페이지 집행 전 실증자료 보유 여부를 사전 점검하기 위한 참고 자료이며, 법률 자문이나 행정기관의 법 위반 여부 판정을 대체하지 않습니다. 고위험·EU 금지주의 항목은 [전문가 검토 요청 요약 복사] 기능으로 정리해 변호사 또는 EU 책임자(RP)의 최종 검토를 받으시기 바랍니다.'
+  }));
+}
+
+function buildReportText(){
+  const p = activeProject();
+  const t = totals(p);
+  const L = [
+    '[Veriso 환경성 표시·광고 실증 사전점검 보고서]',
+    '문서번호: ' + docNo(p),
+    '점검 대상: ' + (p.product || '(미입력)'),
+    '게시 매체: ' + p.channel,
+    '점검일: ' + p.date,
+    '적용 기준: ' + REGIME_LABEL[p.regime],
+    '환경 주장: ' + p.claims.length + '건 / 실증 준비율: ' + t.pct + '% (' + t.have + '/' + t.all + ') / 유효기간 경보: ' + t.exp + '건',
+    ''
+  ];
+  p.claims.forEach((c, i) => {
+    L.push('EC-' + String(i+1).padStart(3,'0') + ' "' + c.sentence + '"');
+    L.push('  판정: ' + LABEL[statusOf(c)] + (hasEuBan(c) ? ' [EU 금지주의]' : ''));
+    needsOf(c).forEach(x => {
+      const doc = c.docs[x.key] ? ' [' + c.docs[x.key] + (c.exp && c.exp[x.key] ? ', ~' + c.exp[x.key] : '') + ']' : '';
+      L.push('  - [' + x.group + '] ' + x.txt + ': ' + EVL[c.ev[x.key] || ''] + doc);
+    });
+    L.push('');
+  });
+  L.push('※ 실증자료 보유 여부의 자가 점검 결과이며 법률 자문이나 법 위반 판정이 아닙니다.');
+  return L.join('\n');
+}
+
+function buildQaRequestText(){
+  const p = activeProject();
+  const L = [
+    '[증빙자료 확인 요청서 — 품질·R&D·구매팀 전달용]',
+    '제품·브랜드: ' + (p.product || '(미입력)'),
+    '게시 매체: ' + p.channel + ' / 점검일: ' + p.date,
+    '요청 사유: 환경성 표시·광고 사전 실증 점검(국내 15일 제출 의무 / EU ECGT·PIF 대응)',
+    ''
+  ];
+  let count = 0;
+  p.claims.forEach((c, i) => {
+    const missingItems = needsOf(c).filter(x => (c.ev[x.key] || '') !== 'have');
+    if(!missingItems.length) return;
+    L.push('■ EC-' + String(i+1).padStart(3,'0') + ' 문구: "' + c.sentence + '"');
+    missingItems.forEach(x => {
+      count++;
+      L.push('  [ ] ' + x.txt + ' (현재: ' + EVL[c.ev[x.key] || ''] + ')');
+    });
+    L.push('');
+  });
+  if(!count) L.push('모든 실증 항목이 보유 상태로 확인되어 추가 요청 사항이 없습니다.');
+  else L.push('총 ' + count + '개 항목의 시험성적서·인증서·산정 근거(유효기간 포함) 회신 부탁드립니다.');
+  return L.join('\n');
+}
+
+function buildEscalationText(){
+  const p = activeProject();
+  const L = [
+    '[고위험 환경 문구 전문가(변호사·EU RP) 검토 요청 요약]',
+    '제품·브랜드: ' + (p.product || '(미입력)') + ' / 매체: ' + p.channel + ' / 점검일: ' + p.date,
+    '요청 목적: 사전 실증 점검에서 EU 금지주의 또는 우선 검토로 분류된 문구의 최종 적법성·수정안 검토',
+    ''
+  ];
+  let count = 0;
+  p.claims.forEach((c, i) => {
+    if(!isHighPriority(c)) return;
+    count++;
+    const cites = [...(c.types||[]).map(n=>TYPE[n].cite), ...(c.eu||[]).map(id=>EU_MAP[id].cite)];
+    L.push('■ EC-' + String(i+1).padStart(3,'0') + (hasEuBan(c) ? ' [EU 금지주의]' : ' [우선 검토]'));
+    L.push('  원문: "' + c.sentence + '"');
+    L.push('  관련 근거: ' + [...new Set(cites)].join(' / '));
+    if(c.missing && c.missing.length) L.push('  감지된 공백: ' + c.missing.join(', '));
+    L.push('  현재 증빙 상태: ' + LABEL[statusOf(c)]);
+    L.push('');
+  });
+  if(!count) L.push('현재 고위험 또는 EU 금지주의로 분류된 문구가 없습니다.');
+  else L.push('※ 본 요약은 Veriso 사전점검의 기준 매핑 결과이며, 최종 법적 판단은 변호사 또는 EU 책임자(RP)의 검토를 따릅니다.');
+  return L.join('\n');
+}
+
+async function copyText(str, okMsg){
+  try {
+    await navigator.clipboard.writeText(str);
+    showToast(okMsg);
+  } catch(e){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(okMsg);
+    } catch(err){
+      showToast('클립보드 복사에 실패했습니다.');
+    }
+  }
+}
+
+function downloadBlob(content, filename, mime){
+  const blob = new Blob([content], {type:mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCsv(){
+  const p = activeProject();
+  const esc = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const rows = [['Claim_ID','Sentence','Regime_Codes','Legal_Citation','Risk','Evidence_Item','Status','Document_Name','Expiry_Date']];
+  p.claims.forEach((c, i) => {
+    const cid = 'EC-' + String(i+1).padStart(3,'0');
+    const codes = [...(c.types||[]).map(code), ...(c.eu||[])].join('; ');
+    const risk = hasEuBan(c) ? 'EU_BAN_RISK' : (isHighPriority(c) ? 'HIGH' : 'NORMAL');
+    needsOf(c).forEach(x => {
+      rows.push([cid, c.sentence, codes, x.cite, risk, x.txt, EVL[c.ev[x.key]||''], c.docs[x.key]||'', (c.exp&&c.exp[x.key])||'']);
+    });
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(esc).join(',')).join('\n');
+  downloadBlob(csv, docNo(p) + '_register.csv', 'text/csv;charset=utf-8');
+  showToast('CSV 주장 대장을 다운로드했습니다.');
+}
+
+function showTab(name){
+  workspace.tab = name;
+  const home = (name === 'home');
+  $('view-home').hidden = !home;
+  $('appmain').hidden = home;
+  $('projBar').hidden = home;
+  ['intake','register','report'].forEach(n => {
+    $('tab-'+n).setAttribute('aria-selected', String(n === name));
+    $('view-'+n).hidden = (n !== name);
+  });
+  if(!home) renderProjectBar();
+  if(name === 'register') renderRegister();
+  if(name === 'report') renderReport();
+  if(!home){
+    const v = $('view-'+name);
+    v.classList.remove('enter');
+    void v.offsetWidth;
+    v.classList.add('enter');
+  }
+  saveLocal();
+}
+
+function syncInputsFromState(){
+  const p = activeProject();
+  $('productName').value = p.product || '';
+  $('channel').value = p.channel || '온라인 상세페이지 (자사몰·스마트스토어)';
+  $('reviewDate').value = p.date || today();
+  $('adText').value = p.text || '';
+  $('claimSearch').value = workspace.search || '';
+  renderRegimeButtons();
+  renderProjectBar();
+}
+
+function readInputs(){
+  const p = activeProject();
+  p.product = $('productName').value;
+  p.channel = $('channel').value;
+  p.date = $('reviewDate').value || today();
+  p.text = $('adText').value;
+  if(p.text !== SAMPLES.kr.text && p.text !== SAMPLES.eu.text) p.sampleTag = '';
+  renderProjectBar();
+  saveLocal();
+}
+
+function loadSample(key, goRegister){
+  const s = SAMPLES[key];
+  const p = activeProject();
+  p.regime = s.regime;
+  p.product = s.product;
+  p.channel = s.channel;
+  p.date = today();
+  p.text = s.text;
+  p.claims = [];
+  p.sampleTag = key;
+  workspace.filter = 'all';
+  workspace.search = '';
+  analyzeProject(p);
+  if(key === 'kr') seedKrSample(p);
+  if(key === 'eu') seedEuSample(p);
+  syncInputsFromState();
+  saveLocal();
+  if(goRegister){
+    showTab('register');
+    showToast(key === 'kr' ? '국내 주방세제 샘플을 불러왔습니다.' : 'EU 수출 K-뷰티 영문 샘플을 불러왔습니다.');
+  } else {
+    showToast('샘플 문구를 입력란에 불러왔습니다.');
+  }
+}
+
+/* Init Legend & Manual Type Select */
+TYPES.forEach(t => {
+  $('legend').appendChild(el('div', {}, [el('span', {text:code(t.n)}), document.createTextNode(t.name)]));
+  $('manualType').appendChild(el('option', {value:String(t.n), text:code(t.n) + ' · ' + t.name}));
+});
+EU_RULES.forEach(r => {
+  $('legend').appendChild(el('div', {}, [el('span', {style:'color:var(--eu)', text:r.id}), document.createTextNode(r.name)]));
+});
+
+/* Event Listeners */
+$('goHome').addEventListener('click', () => showTab('home'));
+$('goStart').addEventListener('click', () => showTab('intake'));
+$('goStart2').addEventListener('click', () => showTab('intake'));
+$('goDemoKr').addEventListener('click', () => loadSample('kr', true));
+$('goDemoEu').addEventListener('click', () => loadSample('eu', true));
+$('loadSampleKr').addEventListener('click', () => loadSample('kr', false));
+$('loadSampleEu').addEventListener('click', () => loadSample('eu', false));
+$('goReportBtn').addEventListener('click', () => showTab('report'));
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+document.querySelectorAll('.regime-opt').forEach(b => b.addEventListener('click', () => {
+  activeProject().regime = b.dataset.regime;
+  renderRegimeButtons();
+  saveLocal();
+}));
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  workspace.filter = b.dataset.f;
+  renderRegister();
+}));
+
+$('projectSelect').addEventListener('change', e => {
+  workspace.activeId = e.target.value;
+  workspace.open = 0;
+  syncInputsFromState();
+  if(workspace.tab === 'register') renderRegister();
+  if(workspace.tab === 'report') renderReport();
+  saveLocal();
+  showToast('프로젝트를 전환했습니다.');
+});
+
+$('newProjectBtn').addEventListener('click', () => {
+  const np = createProjectObj('신규 브랜드 SKU #' + (workspace.projects.length + 1), 'EU 수출 판매 페이지 (Amazon EU · 현지몰)', 'both', '', '');
+  workspace.projects.push(np);
+  workspace.activeId = np.id;
+  syncInputsFromState();
+  showTab('intake');
+  showToast('새 프로젝트를 추가했습니다.');
+});
+
+$('delProjectBtn').addEventListener('click', () => {
+  if(workspace.projects.length <= 1){
+    showToast('최소 1개의 프로젝트는 유지되어야 합니다.');
+    return;
+  }
+  workspace.projects = workspace.projects.filter(p => p.id !== workspace.activeId);
+  workspace.activeId = workspace.projects[0].id;
+  syncInputsFromState();
+  if(workspace.tab === 'register') renderRegister();
+  if(workspace.tab === 'report') renderReport();
+  saveLocal();
+  showToast('현재 프로젝트를 삭제했습니다.');
+});
+
+['productName','channel','reviewDate','adText'].forEach(id => $(id).addEventListener('input', readInputs));
+$('claimSearch').addEventListener('input', e => { workspace.search = e.target.value; renderRegister(); });
+
+$('runRule').addEventListener('click', () => {
+  readInputs();
+  const p = activeProject();
+  if(!$('scopeAck').checked){
+    $('errMsg').textContent = '사전점검 범위 확인란에 체크해 주세요.';
+    $('errMsg').hidden = false;
+    return;
+  }
+  if(!p.text.trim()){
+    $('errMsg').textContent = '점검할 표시·광고 문구를 먼저 입력해 주세요.';
+    $('errMsg').hidden = false;
+    return;
+  }
+  $('errMsg').hidden = true;
+  analyzeProject(p);
+  renderProjectBar();
+  showTab('register');
+  showToast(p.claims.length + '건의 환경 주장을 탐지했습니다.');
+});
+
+/* AI 정밀 분석: Claude 앱 안에서 열었을 때만 버튼이 나타남. 일반 웹(GitHub Pages)에서는 로컬 규칙 엔진만 동작 */
+let sampleFn = null;
+try {
+  (window.claude && window.claude.use ? window.claude.use('sample') : Promise.resolve(null)).then(fn => {
+    sampleFn = fn;
+    if(fn){
+      $('runAi').hidden = false;
+      $('aiNote').textContent = '기본 점검은 브라우저 안에서 실행됩니다. AI 정밀 분석을 누르면 문구가 Claude로 전달되어 문맥을 읽고, 판정은 두 방식 모두 같은 규칙으로 계산합니다.';
+    }
+  }).catch(() => {});
+} catch(e){}
+
+function buildAiPrompt(p){
+  return '너는 환경성 표시·광고 사전점검 보조자다. 아래 광고 문구에서 환경과 관련된 주장에 해당하는 문장만 골라라. 환경과 무관한 문장은 제외한다.\n\n'
+    + '국내 유형(번호. 이름):\n' + TYPES.map(t => t.n + '. ' + t.name).join('\n')
+    + '\n\nEU 기준(코드: 이름):\n' + EU_RULES.map(r => r.id + ': ' + r.name).join('\n')
+    + '\n\n다음 형식의 JSON 객체 하나로만 답하라. 다른 글은 쓰지 마라.\n{"claims":[{"sentence":"원문 문장 그대로","types":[해당 국내 유형 번호들],"eu":["해당 EU 코드들"],"missing":["문구만 봐서는 알 수 없는 정보. 최대 4개, 각 25자 이내"]}]}\n'
+    + '법 위반 여부는 판단하지 말고, 어떤 정보와 증빙이 필요한지만 적어라.\n\n'
+    + '적용 기준: ' + REGIME_LABEL[p.regime] + '\n제품명: ' + (p.product || '(없음)') + '\n게시 매체: ' + p.channel + '\n광고 문구:\n' + p.text.slice(0, 6000);
+}
+
+function cleanAiClaims(raw, p){
+  let arr = raw;
+  if(arr && !Array.isArray(arr)) arr = arr.claims || arr.items || [];
+  if(!Array.isArray(arr)) return [];
+  const keep = {};
+  (p.claims || []).forEach(c => { keep[c.sentence] = c; });
+  const out = [];
+  arr.slice(0, 40).forEach(o => {
+    if(!o || typeof o.sentence !== 'string') return;
+    const s = o.sentence.trim().slice(0, 400);
+    if(!s) return;
+    let types = (p.regime === 'eu') ? [] : [...new Set((Array.isArray(o.types) ? o.types : []).map(Number).filter(n => TYPE[n]))];
+    let eu = (p.regime === 'kr') ? [] : [...new Set((Array.isArray(o.eu) ? o.eu : []).map(String).filter(id => EU_MAP[id]))];
+    if(!types.length && p.regime !== 'eu') types = TYPES.filter(t => t.re.test(s)).map(t => t.n);
+    if(!types.length && !eu.length) return;
+    const aiMiss = (Array.isArray(o.missing) ? o.missing : []).filter(x => typeof x === 'string').slice(0, 4).map(x => x.slice(0, 60));
+    const k = keep[s] || {};
+    out.push({sentence:s, types, eu, missing: aiMiss.length ? aiMiss : detectMissing(s, types, eu), ev:k.ev || {}, docs:k.docs || {}, exp:k.exp || {}});
+  });
+  return out;
+}
+
+$('runAi').addEventListener('click', async () => {
+  readInputs();
+  const p = activeProject();
+  if(!sampleFn) return;
+  if(!$('scopeAck').checked){ $('errMsg').textContent = '사전점검 범위 확인란에 체크해 주세요.'; $('errMsg').hidden = false; return; }
+  if(!p.text.trim()){ $('errMsg').textContent = '점검할 문구를 먼저 입력하세요.'; $('errMsg').hidden = false; return; }
+  $('errMsg').hidden = true;
+  const btn = $('runAi');
+  btn.disabled = true;
+  btn.textContent = '분석 중…';
+  try {
+    let raw;
+    if(typeof sampleFn.json === 'function'){
+      raw = await sampleFn.json(buildAiPrompt(p), {modelTier:'default'});
+    } else {
+      const r = await sampleFn(buildAiPrompt(p), {modelTier:'default'});
+      const t = String((r && r.text) || '');
+      raw = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    }
+    p.claims = cleanAiClaims(raw, p);
+    workspace.open = p.claims.length ? 0 : -1;
+    saveLocal();
+    renderProjectBar();
+    showTab('register');
+    showToast('AI 정밀 분석으로 ' + p.claims.length + '건의 환경 주장을 찾았습니다.');
+  } catch(err){
+    const c = err && err.code;
+    $('errMsg').textContent = c === 'not_granted' ? 'AI 분석 사용이 허용되지 않았습니다. 기본 실증 점검은 그대로 쓸 수 있습니다.'
+      : c === 'rate_limited' ? '요청이 많습니다. 잠시 뒤 다시 눌러 주세요.'
+      : 'AI 분석에 실패했습니다. 기본 실증 점검을 사용해 주세요.';
+    $('errMsg').hidden = false;
+    if(c === 'not_granted') btn.hidden = true;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'AI 정밀 분석 (Claude)';
+  }
+});
+
+$('clearAll').addEventListener('click', () => {
+  const p = activeProject();
+  p.product = '';
+  p.text = '';
+  p.claims = [];
+  p.sampleTag = '';
+  p.date = today();
+  workspace.open = -1;
+  $('errMsg').hidden = true;
+  syncInputsFromState();
+  saveLocal();
+  showToast('현재 프로젝트 입력을 초기화했습니다.');
+});
+
+$('addManualClaim').addEventListener('click', () => {
+  const p = activeProject();
+  const s = $('manualSentence').value.trim();
+  const n = Number($('manualType').value);
+  if(!s){ showToast('추가할 문구를 입력하세요.'); return; }
+  const euIds = (p.regime === 'eu' || p.regime === 'both') ? EU_RULES.filter(r => r.re.test(s)).map(r => r.id) : [];
+  p.claims.push({sentence:s, types:[n], eu:euIds, missing:detectMissing(s, [n], euIds), ev:{}, docs:{}, exp:{}});
+  workspace.open = p.claims.length - 1;
+  $('manualSentence').value = '';
+  saveLocal();
+  renderProjectBar();
+  renderRegister();
+  showToast('환경 주장을 대장에 추가했습니다.');
+});
+
+$('repModeKr').addEventListener('click', () => { workspace.reportMode = 'kr'; renderReport(); saveLocal(); });
+$('repModePif').addEventListener('click', () => { workspace.reportMode = 'pif'; renderReport(); saveLocal(); });
+
+$('copyReport').addEventListener('click', () => copyText(buildReportText(), '점검 보고서 텍스트를 복사했습니다.'));
+$('copyQaReq').addEventListener('click', () => copyText(buildQaRequestText(), '품질·구매팀 증빙 요청서를 복사했습니다.'));
+$('copyEscalate').addEventListener('click', () => copyText(buildEscalationText(), '전문가 검토 요청 요약을 복사했습니다.'));
+$('printReport').addEventListener('click', () => window.print());
+$('exportCsvBtn').addEventListener('click', exportCsv);
+
+$('exportJsonBtn').addEventListener('click', () => {
+  readInputs();
+  downloadBlob(JSON.stringify(workspace, null, 2), docNo(activeProject()) + '_workspace.json', 'application/json');
+  showToast('전체 워크스페이스 JSON 백업을 저장했습니다.');
+});
+$('importJsonBtn').addEventListener('click', () => $('importJsonFile').click());
+$('importJsonFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(String(reader.result || ''));
+      if(Array.isArray(obj.projects) && obj.projects.length){
+        workspace = Object.assign(workspace, obj);
+      } else if(Array.isArray(obj.claims)){
+        const np = createProjectObj(obj.product, obj.channel, obj.regime, obj.text, '');
+        np.claims = obj.claims;
+        workspace.projects.push(np);
+        workspace.activeId = np.id;
+      } else {
+        throw new Error('invalid');
+      }
+      syncInputsFromState();
+      saveLocal();
+      showTab('register');
+      showToast('프로젝트 JSON을 불러왔습니다.');
+    } catch(err){
+      showToast('올바른 Veriso JSON 파일이 아닙니다.');
+    }
+  };
+  reader.readAsText(f);
+  e.target.value = '';
+});
+
+/* Boot */
+if(!loadLocal()){
+  const p1 = createProjectObj(SAMPLES.kr.product, SAMPLES.kr.channel, 'both', SAMPLES.kr.text, 'kr');
+  analyzeProject(p1);
+  seedKrSample(p1);
+  const p2 = createProjectObj(SAMPLES.eu.product, SAMPLES.eu.channel, 'both', SAMPLES.eu.text, 'eu');
+  analyzeProject(p2);
+  seedEuSample(p2);
+  workspace.projects = [p1, p2];
+  workspace.activeId = p1.id;
+  workspace.tab = 'home';
+}
+syncInputsFromState();
+showTab(workspace.tab || 'home');
+</script>
+</body>
+</html>
